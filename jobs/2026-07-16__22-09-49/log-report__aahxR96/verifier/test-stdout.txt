@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 2 items
+
+../tests/test_outputs.py FF                                              [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_report_schema_and_types _________________________
+
+    def test_report_schema_and_types():
+        """Report has required fields with correct types."""
+>       data = load_report()
+               ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+        """Load and parse the JSON report."""
+>       assert REPORT_PATH.exists(), "report.json does not exist"
+E       AssertionError: report.json does not exist
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:11: AssertionError
+___________________________ test_top_path_is_in_log ____________________________
+
+    def test_top_path_is_in_log():
+        """top_path must actually appear as a requested path in the log."""
+>       data = load_report()
+               ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+        """Load and parse the JSON report."""
+>       assert REPORT_PATH.exists(), "report.json does not exist"
+E       AssertionError: report.json does not exist
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_schema_and_types - AssertionErro...
+FAILED ../tests/test_outputs.py::test_top_path_is_in_log - AssertionError: re...
+============================== 2 failed in 0.04s ===============================

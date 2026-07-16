@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/solution/solve.py", line 2, in <module>
+    json.dump(
+    ^^^^
+NameError: name 'json' is not defined. Did you forget to import 'json'?
